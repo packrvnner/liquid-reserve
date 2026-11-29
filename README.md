@@ -27,6 +27,16 @@ from the code here. The section [Check it yourself](#check-it-yourself) says how
 - **Liquidity vaults.** Each vault holds liquidity in one Uniswap v4 pool, collects the trading fees
   and adds them back to the position. Depositors keep 80% of the fees. The other 20% is split between
   the creator and the reserve. Deposits can be paused by the owner. Withdrawals cannot.
+- **Token vaults.** Twelve of the liquidity vaults, opened on 2026-11-29, are for coins of other
+  projects on Elysium: MONTRA, LiquidV, ICE, NUM, QUOTED, TOKOS, SYMB, JELLY, BLOB, e/acc, VOLTA and
+  NEST. They are the same [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) contract as the
+  HYPE-USDC vault, with the same fee. Each of these coins has its main pool behind a hook (a
+  launchpad's, or the project's own), and the vault contract only works with pools that have none.
+  So each vault sits in a hookless pool beside the main one. Nine joined a pool that other people
+  already provide liquidity in. Three (e/acc, VOLTA, NEST) are the only liquidity in a pool of their
+  own. [`script/token-vaults-data.py`](script/token-vaults-data.py) built and rehearsed their launch,
+  and [`token-vaults-launch-data.json`](deployments/elysium-99901/token-vaults-launch-data.json)
+  records what was sent. Liquid Reserve has no tie to any of these coins' projects.
 - **Hedged vault (a pilot).** [`HedgedVault`](src/hedged/HedgedVault.sol) is on HyperEVM and takes
   USDC. It holds one range of liquidity in the HYPE/USDC pool on Project X, and a short on HYPE on
   Hyperliquid's exchange that is as large as the HYPE it holds, so that its value is built not to
@@ -67,8 +77,8 @@ Almost every step is a function anyone may call. The bot only calls them on a sc
 
 ## Who can change what
 
-Read from the chain on 2026-11-25, and for the hedged vault on 2026-11-27. Check the current state
-yourself: these can change.
+Read from the chain on 2026-11-25, for the hedged vault on 2026-11-27 and for the token vaults on
+2026-11-29. Check the current state yourself: these can change.
 
 | Who | Address | What it can do |
 |---|---|---|
@@ -99,9 +109,17 @@ and closes its short. Withdrawals go on as before.
   how fast that measure may grow in a year (25% for the reserve, 5% for the liquidHYPE fee).
 - **A recent contract sits in the path of every fee.** `HypeOnlyRouter` has been in that path only
   since 2026-11-25.
-- **Vaults that are alone in their pool** (wANTx-USDC, wNVDAx-USDC) end up holding one token after a
-  price move, and while such a pool is empty anyone can set its price through
-  [`EmptyPoolPrice`](src/vaults/EmptyPoolPrice.sol).
+- **Vaults that are alone in their pool** (wANTx-USDC, wNVDAx-USDC, and the token vaults HYPE-e/acc,
+  HYPE-VOLTA and HYPE-NEST) end up holding one token after a price move, and while such a pool is
+  empty anyone can set its price through [`EmptyPoolPrice`](src/vaults/EmptyPoolPrice.sol).
+- **The token vaults hold other projects' coins, in young pools.** These are small community coins
+  whose price can move a great deal in a day, and a vault's depositors carry that. The pools that
+  nine of them joined were days old when the vaults were opened, and a vault is tied to its pool for
+  good: if trading moves on to another pool, that vault earns little and has to be replaced by a new
+  one. The reserve's share of a fee that is paid in one of these coins waits in the fee inbox,
+  because the fee path has no route that turns these coins into kHYPE. No vault was made for ELO:
+  that coin refuses to be paid out of any pool but its own, so a deposit could not have been
+  withdrawn.
 - **The hedged vault is new and depends on Hyperliquid.** It has been live only since 2026-11-27, as
   a pilot with a deposit cap. Its short and the margin for it sit on Hyperliquid's exchange, so it
   depends on that exchange working, on its price and on its rules staying as they are. The exchange
@@ -120,7 +138,7 @@ and closes its short. Withdrawals go on as before.
 
 ## Deployed contracts
 
-All 60 were exact matches on [Sourcify](https://sourcify.dev) on 2026-11-27. Each address below links
+All 72 were exact matches on [Sourcify](https://sourcify.dev) on 2026-11-29. Each address below links
 to its Sourcify page. The same list, for programs, is
 [`deployments/addresses.json`](deployments/addresses.json).
 
@@ -159,6 +177,18 @@ to its Sourcify page. The same list, for programs, is
 | HYPE-$liquid vault (2% pool) | [`0xF49AAD222D3b9937371701e411c97018285E6691`](https://repo.sourcify.dev/99901/0xF49AAD222D3b9937371701e411c97018285E6691) | [`LiquidityVaultV3`](src/vaults/LiquidityVaultV3.sol) | In use |
 | wANTx-USDC vault ("ANTx-USDC" on the site) | [`0xD14C956837b124483707170fa2775160B66FDA2E`](https://repo.sourcify.dev/99901/0xD14C956837b124483707170fa2775160B66FDA2E) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
 | wNVDAx-USDC vault ("NVDAx-USDC" on the site) | [`0x19c4acb31d505650Fb0D4A96D77fc11C0d38aEd1`](https://repo.sourcify.dev/99901/0x19c4acb31d505650Fb0D4A96D77fc11C0d38aEd1) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| MONTRA-USDC vault (joins the open 1% pool) | [`0xA5b1C3Bd8D76931a37a2e43Fbc03b658375E3479`](https://repo.sourcify.dev/99901/0xA5b1C3Bd8D76931a37a2e43Fbc03b658375E3479) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| LiquidV-USDC vault (joins the open 4.8% pool) | [`0x43FCaf351E4d3cB775f30DCCfa410c9201B6201a`](https://repo.sourcify.dev/99901/0x43FCaf351E4d3cB775f30DCCfa410c9201B6201a) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| HYPE-ICE vault (Iceberg, joins the open 0.9% pool) | [`0x8594521a488E3cEC3768449FB0F30DBaD16eE362`](https://repo.sourcify.dev/99901/0x8594521a488E3cEC3768449FB0F30DBaD16eE362) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| NUM-USDC vault (Numpay, joins the open 4.687% pool) | [`0x2c820846a0AbeA00387Fe6626e6d9EA77903c406`](https://repo.sourcify.dev/99901/0x2c820846a0AbeA00387Fe6626e6d9EA77903c406) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| QUOTED-USDC vault (joins the open 3% pool) | [`0x7D73f8a6C915d36436f08d7A26BC84b40c6cAE29`](https://repo.sourcify.dev/99901/0x7D73f8a6C915d36436f08d7A26BC84b40c6cAE29) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| HYPE-TOKOS vault (Tokos Rates, joins the open 5% pool) | [`0x04FDae9CAe5E7F566b0A4A61D26257140DCe3408`](https://repo.sourcify.dev/99901/0x04FDae9CAe5E7F566b0A4A61D26257140DCe3408) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| SYMB-USDC vault (Symbolon, joins the open 5% pool) | [`0xbf81B64b5003BCff4e91aA1d48b09aE53E106719`](https://repo.sourcify.dev/99901/0xbf81B64b5003BCff4e91aA1d48b09aE53E106719) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| JELLY-USDC vault (Jellysium, joins the open 4.757% pool) | [`0xA0bDe79A66eC9444CE36F798E6AE21D3dE6d612A`](https://repo.sourcify.dev/99901/0xA0bDe79A66eC9444CE36F798E6AE21D3dE6d612A) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| BLOB-USDC vault (joins the open 3.551% pool) | [`0x708660cEa3c7f33074045Fe158dC21B09D8F1Ec7`](https://repo.sourcify.dev/99901/0x708660cEa3c7f33074045Fe158dC21B09D8F1Ec7) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| HYPE-e/acc vault (a pool of its own) | [`0x88a9De7780b8D869a21Dd4e9e60C58822E484A6C`](https://repo.sourcify.dev/99901/0x88a9De7780b8D869a21Dd4e9e60C58822E484A6C) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| HYPE-VOLTA vault (a pool of its own) | [`0xEDb44916610438152B183851E66f1943EC7255F4`](https://repo.sourcify.dev/99901/0xEDb44916610438152B183851E66f1943EC7255F4) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
+| HYPE-NEST vault (a pool of its own) | [`0x07703952dE896019Ea45dB562E7ebf04A34CDa3c`](https://repo.sourcify.dev/99901/0x07703952dE896019Ea45dB562E7ebf04A34CDa3c) | [`LiquidityVaultV2`](src/vaults/LiquidityVaultV2.sol) | In use |
 | One-token deposits (first zap) | [`0x4161ec401b91653495CfE888714C51fE01988678`](https://repo.sourcify.dev/99901/0x4161ec401b91653495CfE888714C51fE01988678) | [`VaultZap`](src/vaults/VaultZap.sol) | In use |
 | One-token deposits (second zap) | [`0x5F000684c94D02ba23Cd965eaAAF2D92fA40E352`](https://repo.sourcify.dev/99901/0x5F000684c94D02ba23Cd965eaAAF2D92fA40E352) | [`VaultZapV2`](src/vaults/VaultZapV2.sol) | In use |
 | Price helper for an empty pool | [`0x26D7857d548EBADE54212BB5482f5770ae9d2548`](https://repo.sourcify.dev/99901/0x26D7857d548EBADE54212BB5482f5770ae9d2548) | [`EmptyPoolPrice`](src/vaults/EmptyPoolPrice.sol) | In use |
@@ -220,6 +250,11 @@ apart from the values fixed at creation.
 Its source and its tests are not in this repository yet, it is not in the list above, and when this
 was written it was not yet on Sourcify.
 
+The bot and the website already handle the twelve token vaults, but their lines for them are not in
+this repository yet: the vault list and the price check in the bot's vault job, the coins in its
+fee-sharing job, and the website's settings, pages and coin images. Those files also carry other
+work that has not been added here.
+
 Not deployed, although the source is here: `CreatorPayout`, `YieldRouter`, `LiquidReserveStaking`,
 `KinetiqRateProvider`, and the `KntqStakingVault` contract inside
 [`src/staking/KntqStakingVault.sol`](src/staking/KntqStakingVault.sol) (an earlier version of the KNTQ
@@ -231,7 +266,7 @@ vault). They belong to the first design and are still used by tests.
 holds for that address and whether they compile to exactly the code on the chain ("exact match").
 
 **All of them against this repository.** This compares every source file Sourcify holds for every
-address with the file of the same path here, byte for byte (1,693 files). It only reads.
+address with the file of the same path here, byte for byte (2,281 files). It only reads.
 
 ```bash
 python3 script/check-sourcify.py
@@ -332,7 +367,8 @@ charts. Every visitor's browser receives it. It is not a wallet key.
 - Other people's contracts that this system depends on: Ascend's (the $liquid coin, its pool, its fee
   split, its burn address), Kinetiq's (kHYPE, sKNTQ, KNTQ), Uniswap v4's pool manager, the bridge
   between Elysium and HyperEVM, the xStocks tokens, Hyperliquid's market data, Hyperliquid's exchange
-  (where the hedged vault holds its short), and Project X's pool.
+  (where the hedged vault holds its short), Project X's pool, and the twelve coins the token vaults
+  hold, with their main pools and those pools' hooks.
 - The live state. Balances, caps, shares and who the keeper is are read from the chain, not from here.
 - The future. What the owner and the timelock are able to change is listed above.
 - Any kind of audit or guarantee.

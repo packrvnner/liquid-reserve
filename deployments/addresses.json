@@ -275,6 +275,126 @@
     },
     {
       "group": "vaults",
+      "label": "MONTRA-USDC vault (joins the open 1% pool)",
+      "chain": 99901,
+      "address": "0xA5b1C3Bd8D76931a37a2e43Fbc03b658375E3479",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "LiquidV-USDC vault (joins the open 4.8% pool)",
+      "chain": 99901,
+      "address": "0x43FCaf351E4d3cB775f30DCCfa410c9201B6201a",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "HYPE-ICE vault (Iceberg, joins the open 0.9% pool)",
+      "chain": 99901,
+      "address": "0x8594521a488E3cEC3768449FB0F30DBaD16eE362",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "NUM-USDC vault (Numpay, joins the open 4.687% pool)",
+      "chain": 99901,
+      "address": "0x2c820846a0AbeA00387Fe6626e6d9EA77903c406",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "QUOTED-USDC vault (joins the open 3% pool)",
+      "chain": 99901,
+      "address": "0x7D73f8a6C915d36436f08d7A26BC84b40c6cAE29",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "HYPE-TOKOS vault (Tokos Rates, joins the open 5% pool)",
+      "chain": 99901,
+      "address": "0x04FDae9CAe5E7F566b0A4A61D26257140DCe3408",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "SYMB-USDC vault (Symbolon, joins the open 5% pool)",
+      "chain": 99901,
+      "address": "0xbf81B64b5003BCff4e91aA1d48b09aE53E106719",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "JELLY-USDC vault (Jellysium, joins the open 4.757% pool)",
+      "chain": 99901,
+      "address": "0xA0bDe79A66eC9444CE36F798E6AE21D3dE6d612A",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "BLOB-USDC vault (joins the open 3.551% pool)",
+      "chain": 99901,
+      "address": "0x708660cEa3c7f33074045Fe158dC21B09D8F1Ec7",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "HYPE-e/acc vault (a pool of its own)",
+      "chain": 99901,
+      "address": "0x88a9De7780b8D869a21Dd4e9e60C58822E484A6C",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "HYPE-VOLTA vault (a pool of its own)",
+      "chain": 99901,
+      "address": "0xEDb44916610438152B183851E66f1943EC7255F4",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
+      "label": "HYPE-NEST vault (a pool of its own)",
+      "chain": 99901,
+      "address": "0x07703952dE896019Ea45dB562E7ebf04A34CDa3c",
+      "contract": "LiquidityVaultV2",
+      "source": "src/vaults/LiquidityVaultV2.sol",
+      "status": "live",
+      "frozenInput": "deployments/elysium-99901/LiquidityVaultV2.standard-input.json"
+    },
+    {
+      "group": "vaults",
       "label": "One-token deposits (first zap)",
       "chain": 99901,
       "address": "0x4161ec401b91653495CfE888714C51fE01988678",
